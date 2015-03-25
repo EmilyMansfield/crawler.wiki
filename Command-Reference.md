@@ -9,6 +9,7 @@
  - [search](#search)
  - [strike](#strike)
  - [attack](#attack)
+ - [flee](#flee)
 
 ####<a name="take">`take <item>` (_Explore only_)</a>####
 
@@ -84,6 +85,15 @@ enter an area.
         You are in a meadow surrounded by trees.
         There is a Cave to the North here.
 
+If the `at` keyword is given then `look` will act like `examine`, providing a
+description of the target.
+
+        > look at dagger
+        A small blade, probably made of iron. Keep the sharp end away from your body.
+
+If the target is `my surroundings` or `the area` then `look` will act in
+the same way as if it had no target at all.
+
 ####<a name="search">`search <container>` (_Explore only_)</a>####
 Searches the specified container for items, and lists what you find. If a
 container is not given then your immediate vicinity - items that are lying
@@ -101,9 +111,8 @@ you are trying to `take` an item from that container.
 
 ####<a name="strike">`strike` (_Combat only_)</a>####
 Attack your current foe. `wield`ing a weapon will increase the amount of damage
-you do, without a weapon your attacks do `1` damage. You are not guaranteed to
-hit, there is a small chance that your enemy will evade the attack. See the
-section on combat for more information.
+you do. You are not guaranteed to hit, there is a small chance that your enemy
+will evade the attack. See the section on combat for more information.
 
         ~ strike
         The Rat evades your attack.
@@ -114,3 +123,20 @@ section on combat for more information.
 
 ####<a name="attack">`attack` (_Combat only_)</a>####
 Synonym for `strike`.
+
+####<a name="flee">`flee` (_Combat only_)</a>####
+Attempt to run away from the creature you're fighting. Escape is not guaranteed,
+and the likelihood of escape is essentially proportional to the difference in
+your and your enemy's agility. The faster you are relative to them the easier
+it will be for you to escape.
+
+        ~ flee
+        The enemy blocks the way!
+        The Rat strikes you for 1 damage.
+        ~ flee
+        You flee South through the Opening!
+
+In the heat of the battle you can't be picky about your escape direction; a
+successful escape will move you through a random exit. If there's
+nowhere to go, you won't be able to escape at all and you'll waste an action,
+so be careful!
